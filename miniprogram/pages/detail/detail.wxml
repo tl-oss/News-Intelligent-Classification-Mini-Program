@@ -1,0 +1,72 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="empty-state">
+    <view class="empty-icon">😔</view>
+    <view class="empty-text">{{error}}</view>
+    <view class="retry-btn" bindtap="retryLoad">重新加载</view>
+  </view>
+
+  <view wx:elif="{{newsDetailDisplay}}" class="detail-content">
+    <view class="detail-header">
+      <view class="detail-title">{{newsDetailDisplay.title}}</view>
+      <view class="detail-meta flex-between">
+        <view class="meta-left">
+          <text class="category-tag {{newsDetailDisplay.categoryClass}}">{{newsDetailDisplay.category}}</text>
+          <text class="detail-source">{{newsDetailDisplay.source || '中新网'}}</text>
+        </view>
+        <text class="detail-time">{{newsDetailDisplay.publishTimeDisplay}}</text>
+      </view>
+    </view>
+
+    <view class="detail-body">
+      <view class="detail-text">
+        <text>{{newsDetailDisplay.content}}</text>
+      </view>
+    </view>
+
+    <view class="detail-footer" wx:if="{{newsDetailDisplay.url}}">
+      <view class="footer-label">原文链接</view>
+      <view class="footer-url">{{newsDetailDisplay.url}}</view>
+    </view>
+
+    <view class="action-section">
+      <button class="action-btn classify-btn" bindtap="classifyThis" loading="{{classifying}}">
+        🔍 智能分类识别
+      </button>
+    </view>
+
+    <view wx:if="{{classifyResultDisplay}}" class="classify-result card">
+      <view class="result-header">
+        <text class="result-title">🤖 智能分类结果</text>
+      </view>
+      <view class="result-body">
+        <view class="result-main">
+          <text class="result-category">
+            预测分类: 
+            <text class="category-tag {{classifyResultDisplay.categoryClass}}">{{classifyResultDisplay.category}}</text>
+          </text>
+          <text class="result-confidence">
+            置信度: {{classifyResultDisplay.confidenceDisplay}}%
+          </text>
+        </view>
+        
+        <view wx:if="{{hasProbabilities}}" class="result-probs">
+          <view class="probs-title">各类别概率分布:</view>
+          <view class="prob-list">
+            <view wx:for="{{probListDisplay}}" wx:key="category" class="prob-item">
+              <view class="prob-label">{{item.category}}</view>
+              <view class="prob-bar">
+                <view class="prob-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+              </view>
+              <view class="prob-value">{{item.percentDisplay}}%</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

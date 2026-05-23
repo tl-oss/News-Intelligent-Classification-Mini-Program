@@ -1,0 +1,166 @@
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+view, text, scroll-view, swiper, swiper-item {
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.primary-color {
+  color: #07c160;
+}
+
+.primary-bg {
+  background-color: #07c160;
+}
+
+.category-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.category-domestic {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.category-international {
+  background-color: #fff7e6;
+  color: #fa8c16;
+}
+
+.category-military {
+  background-color: #f9f0ff;
+  color: #722ed1;
+}
+
+.category-sports {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.category-society {
+  background-color: #fff0f6;
+  color: #eb2f96;
+}
+
+.category-entertainment {
+  background-color: #fffbe6;
+  color: #faad14;
+}
+
+.category-finance {
+  background-color: #e6fffb;
+  color: #13c2c2;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 20rpx;
+}
+
+.btn-primary {
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  padding: 20rpx 40rpx;
+  border: none;
+}
+
+.btn-primary:active {
+  background-color: #06ad56;
+}
+
+.btn-default {
+  background-color: #f2f2f2;
+  color: #333;
+  border-radius: 8rpx;
+  font-size: 30rpx;
+  padding: 20rpx 40rpx;
+  border: none;
+}
+
+.btn-default:active {
+  background-color: #e6e6e6;
+}
+
+.empty-state {
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.empty-state .empty-icon {
+  font-size: 120rpx;
+  color: #ccc;
+  margin-bottom: 20rpx;
+}
+
+.empty-state .empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.loading {
+  padding: 40rpx;
+  text-align: center;
+}
+
+.loading .loading-text {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 10rpx;
+}

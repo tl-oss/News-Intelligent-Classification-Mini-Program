@@ -1,0 +1,84 @@
+<view class="container">
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        placeholder="搜索新闻关键词" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+        confirm-type="search"
+      />
+      <view wx:if="{{searchKeyword}}" class="clear-btn" bindtap="clearSearch">✕</view>
+    </view>
+  </view>
+
+  <scroll-view 
+    class="category-scroll" 
+    scroll-x="true" 
+    show-scrollbar="false"
+    enhanced="true"
+    show-scrollbar="{{false}}"
+  >
+    <view class="category-list">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="index"
+        class="category-item {{currentCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="onCategoryChange"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="news-section">
+    <view wx:if="{{loading && newsListDisplay.length === 0}}" class="loading">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">新闻加载中...</view>
+    </view>
+
+    <view wx:elif="{{!loading && newsListDisplay.length === 0}}" class="empty-state">
+      <view class="empty-icon">📰</view>
+      <view class="empty-text">暂无新闻数据</view>
+      <view class="empty-tip">请确保后端服务已启动并导入数据</view>
+    </view>
+
+    <view wx:else class="news-list">
+      <view 
+        wx:for="{{newsListDisplay}}" 
+        wx:key="id"
+        class="news-item card"
+        data-id="{{item.id}}"
+        bindtap="goToDetail"
+      >
+        <view class="news-header">
+          <view class="news-title text-ellipsis-2">{{item.title}}</view>
+        </view>
+        <view class="news-content text-ellipsis-2">{{item.content}}</view>
+        <view class="news-footer flex-between">
+          <view class="news-meta">
+            <text class="category-tag {{item.categoryClass}}">{{item.category}}</text>
+            <text class="news-time">{{item.timeAgoDisplay}}</text>
+          </view>
+          <text class="news-source">{{item.source || '中新网'}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{loadingMore}}" class="loading-more">
+        <view class="loading-spinner small"></view>
+        <text class="loading-text">加载更多...</text>
+      </view>
+
+      <view wx:if="{{!loadingMore && hasMore}}" class="load-more" bindtap="loadMore">
+        点击加载更多
+      </view>
+
+      <view wx:if="{{!loadingMore && !hasMore && newsListDisplay.length > 0}}" class="no-more">
+        —— 已经到底啦 ——
+      </view>
+    </view>
+  </view>
+</view>
